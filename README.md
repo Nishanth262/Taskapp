@@ -140,6 +140,10 @@ To build the Android APK:
 
 ```
 Build → Build Bundle(s) / APK(s) → Build APK(s)
+
+or
+
+eas build -p android --profile production
 ```
 
 APK will be generated in:
@@ -165,6 +169,20 @@ android/app/build/outputs/apk/debug/app-debug.apk
 * Cloud sync improvements
 * Dark mode customization
 * Task categories
+
+---
+
+
+Login credentials for app to test 
+---
+
+---
+
+Email: nishanthgowdars07@gmail.com
+
+---
+
+Password: 123456
 
 ---
 
