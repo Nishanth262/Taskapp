@@ -23,6 +23,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (!auth) {
+      setIsLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
       setIsLoading(false);
@@ -31,14 +35,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signUp = async (email: string, password: string) => {
+    if (!auth) throw new Error("Firebase Auth is not initialized");
     await createUserWithEmailAndPassword(auth, email, password);
   };
 
   const signIn = async (email: string, password: string) => {
+    if (!auth) throw new Error("Firebase Auth is not initialized");
     await signInWithEmailAndPassword(auth, email, password);
   };
 
   const logOut = async () => {
+    if (!auth) return;
     await signOut(auth);
   };
 
